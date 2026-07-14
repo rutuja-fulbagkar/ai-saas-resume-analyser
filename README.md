@@ -1,17 +1,12 @@
 # team-task-manager
 Description :
-Build a lightweight task management application where teams can create projects, add tasks, assign members, and update task statuses. The goal is to evaluate your ability to work across the full stack: frontend (React/Next + Redux/Context), backend (Node.js + Express), database (MongoDB), and deployment.
-
-This repository contains a full-stack task management app (React + Node + MongoDB).
-# Installation
-Clone the repository: 
-git clone <repository-url>
-cd <project-folder>
-
-# Install dependencies:
-npm install
-# or
-yarn install
+Build a lightweight AI Resume Analyzer SaaS using:
+Node.js
+Express.js
+MongoDB (Mongoose)
+Existing MVC project structure
+The goal is to allow users to upload resumes, analyze them using AI, and receive professional feedback such as ATS score, resume improvements, and interview tips.
+ 
 
 ## Environment Variables Setup
 
@@ -45,23 +40,5 @@ yarn dev
 #Open your browser at http://localhost:5173 to view the app.
 
 ////////////////////////////// Assumptions and decisions ///////////////////////////////
-Only project owners can add or remove members.
-
-Project membership controls project visibility and task access.
-
-Activities are logged per task for tracking changes.
-
-User authentication is required to access protected routes (using JWT). + verification of mail(nodemailer)
-
-MongoDB is used as the primary database.
-
-Task statuses include Pending, In Progress, Completed, and Delayed.
-
-Project with filters by timerange , start date , end date, search 
-
-Frontend uses React with Material-UI and Redux for state management.
-
-API follows REST conventions.
-
-Error handling and loading states are displayed in the UI for better UX.
-
+ 
+ 

@@ -6,8 +6,6 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import connectDB from "./config/db.js";
 import authRoute from './routes/authRoutes.js'
-import taskRoute from "./routes/taskRoutes.js";
-import projectRoute from "./routes/projectRoutes.js";
 import userRoute from "./routes/userRoutes.js";
 
 dotenv.config();
@@ -26,9 +24,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 app.use('/api/auth', authRoute);
-app.use("/api/projects", projectRoute);
 app.use("/api/users", userRoute);
-app.use("/api/tasks", taskRoute); 
 
 // Serve static files from the uploads directory
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
