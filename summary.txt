@@ -1,38 +1,340 @@
-- npm init
-- npm install express mongoose dotenv cors bcrypt jsonwebtoken multer nodemailer node-cron uuid
-- echo.>.gitignore
-- npm i nodemon -D
+🚀 AI Resume Analyzer SaaS - Day 1 Summary
+Objective
+Started designing the backend architecture for an AI Resume Analyzer SaaS using:
+Node.js
+Express.js
+MongoDB (Mongoose)
+Existing MVC project structure
+The goal is to allow users to upload resumes, analyze them using AI, and receive professional feedback such as ATS score, resume improvements, and interview tips.
+Business Workflow:
+User Registration/Login
+        │
+        ▼
+Upload Resume
+        │
+        ▼
+Store Resume
+        │
+        ▼
+Extract Resume Text
+        │
+        ▼
+Send Text to AI
+        │
+        ▼
+Receive AI Analysis
+        │
+        ▼
+Store Analysis
+        │
+        ▼
+Display Results
 
 
-project-name/
+Instead of limiting uploads to PDFs, the design supports multiple document formats.
+
+Supported extensions:
+
+PDF (.pdf)
+DOC (.doc)
+DOCX (.docx)
+TXT (.txt)
+RTF (.rtf)
+ODT (.odt)
+HTML (.html)
+Markdown (.md)
+
+This makes the application more flexible for different users.
+Track uploaded resumes
+Support multiple file formats
+Store extracted text for AI processing
+Separate AI results from uploaded files
+Allow future re-analysis without re-uploading
+
+Subscription (Planned)
+
+Will manage:
+
+Free Plan
+Pro Plan
+Premium Plan
+Monthly Usage
+Expiration Date
+
+Purpose:
+
+Control AI usage limits
+Support recurring SaaS subscriptions
+
+
+
+AI Processing Pipeline
+Designed the processing workflow.
+
+
+Upload Resume
+
+↓
+
+Detect File Type
+
+↓
+
+Extract Text
+
+↓
+
+Generate AI Prompt
+
+↓
+
+Send to OpenAI/Gemini
+
+↓
+
+Receive JSON Response
+
+↓
+
+Store Analysis
+
+↓
+
+Return Results
+
+
+Instead of extracting text every time:
+
+Faster analysis
+Lower processing cost
+Reduced AI usage cost
+
+Track Upload Status
+
+Processing states:
+
+uploaded
+
+↓
+
+extracting
+
+↓
+
+analyzing
+
+↓
+
+completed
+
+↓
+
+failed
+This helps monitor long-running AI tasks and handle failures gracefully.
+
+SaaS Plans
+
+Planned subscription model:
+
+Free
+2 Resume Analyses / Month
+Pro
+₹499 / Month
+Unlimited Resume Analysis
+Premium
+₹999 / Month
+Unlimited Analysis
+Future Premium Features
+What Was Achieved
+
+✅ Defined complete business workflow
+
+✅ Planned scalable backend architecture
+
+✅ Designed MongoDB collections
+
+✅ Created Mongoose schema structure
+
+✅ Planned modular MVC folder organization
+
+✅ Decided to support multiple resume formats
+
+✅ Designed AI processing pipeline
+
+✅ Planned subscription model
+
+
+
+Frontend: Angular component architecture, Angular, HTML5, CSS3, state management and responsive design
+Backend: Node.js, NestJS, Express.js, RESTful APIs Design & Development,and third-party API integrations, JWT/Oauth
+Databases: MongoDB, schema design, indexing, aggregation
+Familiarity with CI/CD pipelines. Knowledge of DevOps/Tools: Git, CI/CD, Docker, Cloud (Azure).
+Tools: Git, testing frameworks, agile methodologies.
+Code Optimization skills to improve speed and scalability
+Soft Skills: Excellent communication, Problem-solving, attention to detail, leadership, stakeholder collaboration, Guide junior developers, conduct code reviews, provide constructive feedback,
+Proficiency in using AI tools like GitHub Co pilot
+
+
+AI Resume Review SaaS:
+build a website where users upload their resume.
+
+The workflow is:
+
+User signs up.
+User uploads a PDF resume.
+Your backend extracts the text.
+An AI model analyzes it.
+The user receives:
+ATS score
+Improvement suggestions
+Better wording
+Interview tips
+
+Instead of charging once, you offer plans like:
+
+Free: 2 resume reviews/month
+Pro: ₹499/month
+Premium: ₹999/month with unlimited reviews
+
+If you have:
+
+100 users paying ₹499/month = ₹49,900/month
+1,000 users paying ₹499/month = ₹4.99 lakh/month
+
+Recurring subscriptions are why SaaS is attractive. Every month, existing customers can continue generating revenue, assuming they keep finding value.
+
+User
+   ↓
+Website (React.js)
+   ↓
+Backend API (FastAPI / Node.js)
+   ↓
+Database (PostgreSQL)
+   ↓
+AI Model (OpenAI / Gemini / Llama)
+
+ server/
+│
 ├── config/
-│   └── db.js               # Database connection setup
+│      database.js
+│      openai.js
+│
 ├── controllers/
-│   └── userController.js   # Controller logic for users
-│   └── authController.js   # Controller logic for authentication
+│      auth.controller.js
+│      user.controller.js
+│
+│      resume/
+│          resume.controller.js
+│          analysis.controller.js
+│
 ├── middlewares/
-│   └── authMiddleware.js   # Middleware for authentication
-│   └── errorHandler.js     # Centralized error handling middleware
+│      auth.middleware.js
+│      upload.middleware.js
+│      subscription.middleware.js
+│
 ├── models/
-│   └── User.js             # User schema/model
+│      User.js
+│
+│      resume/
+│          Resume.js
+│          ResumeAnalysis.js
+│          ResumeSuggestion.js
+│
 ├── routes/
-│   └── userRoutes.js       # User-related routes
-│   └── authRoutes.js       # Auth-related routes
+│      auth.routes.js
+│
+│      resume/
+│          resume.routes.js
+│
 ├── services/
-│   └── emailService.js     # Email sending logic
-│   └── tokenService.js     # JWT/Token management
+│
+│      resume/
+│          pdf.service.js
+│          ai.service.js
+│          prompt.service.js
+│          resume.service.js
+│          analysis.service.js
+│
 ├── utils/
-│   └── logger.js           # Utility for logging
-│   └── helperFunctions.js  # Reusable helper functions
-├── public/                 # Static files (images, CSS, etc.)
-├── uploads/                 # Dynamic files (images, CSS, etc.)
-├── .env                    # Environment variables
-├── .gitignore              # Files to be ignored by Git
-├── package.json            # Project metadata and dependencies
-├── server.js               # Entry point of the application
-|── env.js                  # Environment variable configuration
+│      upload.js
+│      pdfParser.js
+│      response.js
+│
+├── uploads/
+│      resumes/
+│
+├── server.js
 
 
-owner	The project creator with full control—can add members, update, delete projects, manage tasks
-member	General project member who can view and manage tasks assigned to them or within the project, but cannot perform owner-only actions like deleting projects or adding members
-user	(If you add this) Usually a more general or limited role, possibly application-wide (not project-specific) with minimal permissions. This is not clearly defined in your project membership but used for general authentication roles (e.g., admin vs user)
+npm install multer
+npm install pdf-parse
+npm install openai
+npm install uuid
+npm install dotenv
+npm install cloudinary
+
+User Uploads PDF
+
+↓
+
+upload.middleware
+
+↓
+
+resume.controller
+
+↓
+
+resume.service
+
+↓
+
+Save PDF
+
+↓
+
+pdf.service
+
+↓
+
+Extract Text
+
+↓
+
+analysis.service
+
+↓
+
+ai.service
+
+↓
+
+OpenAI
+
+↓
+
+Database
+
+↓
+
+Response
+
+Database Tables:
+users
+resumes
+resume_analysis
+resume_analysis
+
+
+Phase 1
+✅ PDF upload with Multer
+✅ Save file path in PostgreSQL
+Phase 2
+✅ Extract text using pdf-parse
+Phase 3
+✅ Send extracted text to OpenAI/Gemini
+✅ Receive structured JSON
+Phase 4
+✅ Store analysis results in PostgreSQL
+Phase 5
+✅ Add subscription limits (Free: 2 analyses/month, Pro/Premium: unlimited)
