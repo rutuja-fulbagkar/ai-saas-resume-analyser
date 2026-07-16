@@ -8,6 +8,12 @@ const router = express.Router();
 router.post('/register', register);
 router.post('/verifyOTP', verifyOTP);
 router.post('/login', login);
+router.post('/remember-me', (req, res) => {
+  res.json({
+    success: true,
+    message: 'Remember-me endpoint is available. Use /login with rememberMe: true to create a persistent session.'
+  });
+});
 router.post('/forgotPassword', forgotPassword);
 router.post('/reset-password', resetPassword);
 

@@ -6,6 +6,7 @@ import {
   sendOTP,
   sendVerificationEmail,
 } from "../../services/emailService.js"; // Custom service
+import { getAuthTokenConfig, getCookieOptions } from "../../utils/authToken.js";
 
 // Register API
 
@@ -97,7 +98,7 @@ export const register = async (req, res) => {
 
 // Login API
 export const login = async (req, res) => {
-  const { email, password } = req.body;
+  const { email, password, rememberMe = false } = req.body;
 
   // Validate input
   if (!email || !password) {
@@ -153,19 +154,19 @@ export const login = async (req, res) => {
       });
     }
 
+    const { expiresIn, cookieMaxAge } = getAuthTokenConfig(Boolean(rememberMe));
+
     // Generate JWT token
     const token = jwt.sign(
       { id: user._id, role: user.role },
       JWT_SECRET,
-      { expiresIn: JWT_EXPIRES_IN }
+      { expiresIn }
     );
 
     // Set token in a cookie
     res.cookie("token", token, {
-      httpOnly: true,
-      secure: true,
-      sameSite: "Strict",
-      maxAge: 3600 * 1000,
+      ...getCookieOptions(Boolean(rememberMe)),
+      maxAge: cookieMaxAge,
     });
 
     // Respond with success
