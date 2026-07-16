@@ -1,4 +1,4 @@
-# team-task-manager
+# ai-saas-resume-analyser
 Description :
 Build a lightweight AI Resume Analyzer SaaS using:
 Node.js

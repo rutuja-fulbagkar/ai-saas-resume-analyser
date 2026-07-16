@@ -4,15 +4,15 @@ const userSchema = new mongoose.Schema({
   name: { type: String, required: true },
   email: { type: String, required: true },
   password: { type: String, required: true },
-   passwordResetToken: { type: String },
+  passwordResetToken: { type: String },
   passwordResetExpires: { type: Date },
   phone: { type: String, required: true },
   role: {
     type: String,
-    enum: ["admin", "user", "guest", "customer", "employee", "client", "student", "hr", "intern", "manager","owner","member"],
+    enum: ["admin", "user", "guest", "customer", "employee", "client", "student", "hr", "intern", "manager", "owner", "member"],
     default: "user"
-  },  
-  profile: { type: mongoose.Schema.Types.Mixed }, // Allows storing specific fields for each role dynamically
+  },
+  profile: { type: mongoose.Schema.Types.Mixed },
   isEmailVerified: { type: Boolean, default: false },
   emailVerificationToken: { type: String },
   emailVerificationTokenExpiry: { type: Date },
@@ -24,8 +24,10 @@ const userSchema = new mongoose.Schema({
   resetTokenExpiry: { type: Date },
   verificationToken: { type: String },
   verificationTokenExpiry: { type: Date },
+  isDeleted: { type: Boolean, default: false },
+  deletedAt: { type: Date, default: null },
 },
-  { timestamps: true } // Enables createdAt and updatedAt
+  { timestamps: true }
 );
 
 const User = mongoose.model("User", userSchema);

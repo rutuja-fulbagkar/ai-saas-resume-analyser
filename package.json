@@ -1,7 +1,7 @@
 {
-  "name": "team-task-manager",
+  "name": "ai-saas-resume-analyser",
   "version": "1.0.0",
-  "description": "Team Task Manager (Trello-Lite)",
+  "description": "Ai Saas Resume Analyser is a web application that uses artificial intelligence to analyze resumes and provide insights to job seekers. It helps users improve their resumes by identifying strengths and weaknesses, suggesting improvements, and providing feedback on formatting and content.",
   "main": "server.js",
   "type": "module",
   "scripts": {
