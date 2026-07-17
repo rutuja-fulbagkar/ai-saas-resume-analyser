@@ -1,0 +1,7 @@
+POST /payment/create-order
+
+POST /payment/verify
+
+GET /payment/history
+
+POST /payment/refund

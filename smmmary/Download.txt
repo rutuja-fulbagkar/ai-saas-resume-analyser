@@ -1,0 +1,7 @@
+GET /resume/:id/download/original
+
+GET /resume/:id/download/enhanced
+
+GET /analysis/:id/pdf
+
+GET /analysis/:id/json

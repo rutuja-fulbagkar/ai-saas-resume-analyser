@@ -1,0 +1,59 @@
+#  heart of application.
+1.Upload Resume : POST /api/v1/resume/upload
+Instead of limiting uploads to PDFs, the design supports multiple document formats.
+
+Supported extensions:
+PDF (.pdf)
+DOC (.doc)
+DOCX (.docx)
+TXT (.txt)
+RTF (.rtf)
+ODT (.odt)
+HTML (.html)
+Markdown (.md)
+
+Validation :
+Maximum size
+File extension
+Duplicate upload detection
+Virus scan (future)
+OCR support (future)
+
+2.Get All Resumes : GET /api/v1/resume/all
+Filters
+?page
+?limit 
+?sort=date 
+?status 
+?search 
+?favorite 
+?archived
+
+3.Resume Details : GET /api/v1/resume/:id
+Returns:
+Original Resume
+Extracted Text
+Analysis
+ATS Score
+Created Date
+AI Version
+File Type
+Processing Status
+
+4.Rename Resume : PATCH /api/v1/resume/:id/rename
+5.Archive Resume : PATCH /api/v1/resume/:id/archive
+6.Restore Resume : PATCH /api/v1/resume/:id/restore
+7.Soft Delete : DELETE /api/v1/resume/:id
+8.Permanent Delete : DELETE /api/v1/resume/:id/permanent
+9.Restore Deleted Resume : PATCH /api/v1/resume/:id/recover
+10.Favorite Resume : PATCH /api/v1/resume/:id/favorite
+11.Duplicate Resume : POST /api/v1/resume/:id/duplicate
+12.Resume Versions : GET /api/v1/resume/:id/versions
+Returns:
+Version 1
+Version 2
+AI Enhanced
+Custom Edited
+Downloaded
+
+ 

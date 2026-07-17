@@ -1,0 +1,15 @@
+1.GET /dashboard
+Returns:
+Total Uploads
+
+Average ATS
+
+Remaining Credits
+
+Subscription
+
+Recent Activity
+
+Latest Resume
+
+Pending Analysis

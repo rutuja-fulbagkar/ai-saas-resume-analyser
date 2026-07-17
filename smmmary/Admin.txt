@@ -1,0 +1,13 @@
+GET /admin/users
+
+GET /admin/resumes
+
+GET /admin/reports
+
+GET /admin/revenue
+
+GET /admin/dashboard
+
+PATCH /admin/block-user
+
+DELETE /admin/resume

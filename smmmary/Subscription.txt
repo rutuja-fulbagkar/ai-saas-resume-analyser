@@ -1,0 +1,12 @@
+GET /subscription
+POST /subscription/upgrade
+POST /subscription/cancel
+GET /subscription/history
+GET /subscription/usage
+
+Usage:
+
+Free
+2 analyses/month
+Remaining:1
+Reset:25 July

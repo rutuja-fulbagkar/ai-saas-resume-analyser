@@ -1,0 +1,7 @@
+1.POST /feedback 
+
+Users can rate :
+AI Suggestions
+ATS
+Resume Builder
+Support

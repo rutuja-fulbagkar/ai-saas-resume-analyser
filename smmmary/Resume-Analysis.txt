@@ -1,0 +1,117 @@
+# After upload.
+1.POST /resume/:id/analyze
+Pipeline :
+Uploaded
+
+
+
+2.Get Analysis: GET /api/v1/resume/:id/analysis↓
+
+Extracting Text
+
+↓
+
+AI Prompt
+
+↓
+
+OpenAI
+
+↓
+
+Save Analysis
+
+↓
+
+Completed
+
+2.Get Analysis: GET /analysis/:resumeId
+Returns
+
+ATS Score
+
+Overall Score
+
+Content Score
+
+Grammar
+
+Keywords
+
+Formatting
+
+Achievements
+
+Projects
+
+Skills
+
+Education
+
+Experience
+
+Suggestions
+
+Interview Tips
+
+3.Re-analyze Resume:POST /analysis/:resumeId/reanalyze
+Useful when AI model changes.
+4.Compare Analyses: GET /analysis/:resumeId/compare
+Shows:
+
+Old Score
+
+↓
+
+New Score
+
+↓
+
+Improvement %
+5.ATS APIs : GET /ats/:resumeId
+
+Returns
+
+Overall ATS
+
+Keyword Match
+
+Formatting
+
+Sections
+
+Readability
+
+Contact Information
+
+Experience
+
+Projects
+
+Education
+
+Missing Sections
+
+Resume Length
+6.Content Review APIs:GET /content/:resumeId
+Returns
+
+Grammar
+
+Spelling
+
+Weak Words
+
+Repeated Words
+
+Buzzwords
+
+Action Verbs
+
+Sentence Length
+
+Passive Voice
+
+Achievements
+
+Impact

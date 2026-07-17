@@ -4,7 +4,6 @@ Build a lightweight AI Resume Analyzer SaaS using:
 Node.js
 Express.js
 MongoDB (Mongoose)
-Existing MVC project structure
 The goal is to allow users to upload resumes, analyze them using AI, and receive professional feedback such as ATS score, resume improvements, and interview tips.
  
 
@@ -40,5 +39,21 @@ yarn dev
 #Open your browser at http://localhost:5173 to view the app.
 
 ////////////////////////////// Assumptions and decisions ///////////////////////////////
- 
- 
+✅ Authentication APIs
+✅ User CRUD
+✅ JWT Authentication
+✅ Role-based authorization
+✅ MVC architecture
+
+Development Roadmap:
+Build in vertical slices so every phase results in a usable product:
+
+1.Resume Management: Upload, validation, storage, versioning, archive/delete, downloads.
+2.Text Extraction & Processing: Multi-format parsing, processing status, extracted text storage.
+3.AI Analysis: ATS scoring, content review, grammar, keyword extraction, HR red flags, structured JSON reports.
+4.Resume Enhancement: AI rewrite, original vs enhanced comparison, accept/reject changes, export.
+5.Dashboard & Reports: User analytics, history, progress over time, score trends.
+6.Subscription & Payments: Usage limits, plan management, payment integration, feature gating.
+7.Career Platform Features: Cover letters, job matching, interview preparation, LinkedIn optimization, AI career coach.
+
+This architecture is the kind of design you'd expect from a production SaaS . It is modular, supports future expansion, cleanly separates responsibilities, and gives you excellent material to discuss in senior full-stack interviews because every module has a clear business purpose, scalability path, and monetization strategy.
