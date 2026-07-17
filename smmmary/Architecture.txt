@@ -1,0 +1,44 @@
+
+AI Resume Analyzer SaaS Backend Architecture:
+
+Client (React / Angular)
+        │
+        ▼
+Authentication Module
+(Register/Login/JWT)
+        │
+        ▼
+Resume Module
+(Upload/Edit/Delete/Versioning)
+        │
+        ▼
+Text Extraction Module
+(PDF/DOCX/TXT)
+        │
+        ▼
+AI Engine
+(OpenAI / Gemini)
+        │
+        ▼
+Analysis Engine
+(ATS + Grammar + Skills + Suggestions)
+        │
+        ▼
+Resume Enhancement
+(AI Generated Resume)
+        │
+        ▼
+Dashboard
+(Reports + Analytics)
+        │
+        ▼
+Subscription Module
+        │
+        ▼
+Payments
+        │
+        ▼
+Notifications
+        │
+        ▼
+Admin Panel 

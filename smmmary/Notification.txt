@@ -1,0 +1,10 @@
+GET /notifications
+PATCH /notifications/read
+DELETE /notifications
+
+Events:
+Analysis Completed
+Subscription Expired
+Payment Success
+Credits Low
+Resume Improved

@@ -1,0 +1,50 @@
+✓ AI Enhanced Resume
+
+✓ Resume Rewrite
+
+✓ ATS Deep Analysis
+
+✓ Resume Comparison
+
+✓ Download Enhanced Resume
+
+✓ Resume Templates
+
+✓ Job Matching
+
+✓ AI Cover Letter
+
+✓ AI Interview Questions
+
+✓ Resume Version History
+
+✓ Recruiter View
+
+✓ LinkedIn Optimization
+
+Future AI Features (Major SaaS Differentiators)
+Instead of stopping at resume analysis, evolve into an AI Career Copilot:
+
+| Feature                         | Free      | Pro       | Premium   |
+| ------------------------------- | --------- | --------- | --------- |
+| Resume Upload                   | ✓         | ✓         | ✓         |
+| ATS Score                       | ✓         | ✓         | ✓         |
+| Grammar Check                   | ✓         | ✓         | ✓         |
+| AI Resume Rewrite               | 1 section | Unlimited | Unlimited |
+| AI Cover Letter                 | ✗         | ✓         | ✓         |
+| LinkedIn Profile Optimization   | ✗         | ✓         | ✓         |
+| Job Description Match (%)       | ✓         | ✓         | ✓         |
+| Missing Keywords Detection      | ✓         | ✓         | ✓         |
+| Resume Tailoring per Job        | ✗         | ✓         | ✓         |
+| AI Mock Interview               | ✗         | ✓         | ✓         |
+| Interview Questions from Resume | ✗         | ✓         | ✓         |
+| Salary Estimation               | ✗         | ✓         | ✓         |
+| Career Roadmap                  | ✗         | ✗         | ✓         |
+| Skill Gap Analysis              | ✗         | ✓         | ✓         |
+| AI Career Mentor Chat           | Limited   | Unlimited | Unlimited |
+| Resume Version History          | 3         | 20        | Unlimited |
+| Original vs Enhanced Comparison | ✗         | ✓         | ✓         |
+| Recruiter-Friendly PDF Export   | ✗         | ✓         | ✓         |
+| Portfolio Review                | ✗         | ✗         | ✓         |
+| GitHub Resume Analysis          | ✗         | ✓         | ✓         |
+| LinkedIn Import                 | ✗         | ✓         | ✓         |
