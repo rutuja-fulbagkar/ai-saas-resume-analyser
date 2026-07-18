@@ -41,6 +41,66 @@ export const generateChecksum = (buffer) => {
   return crypto.createHash("sha256").update(buffer).digest("hex");
 };
 
+export const buildResumeQueryOptions = ({ userId, query = {} }) => {
+  const page = Math.max(1, Number(query.page) || 1);
+  const limit = Math.min(100, Math.max(1, Number(query.limit) || 10));
+  const filter = { user: userId, isDeleted: false };
+
+  if (query.status) {
+    filter.uploadStatus = query.status;
+  }
+
+  if (query.favorite !== undefined) {
+    const favoriteValue = String(query.favorite).toLowerCase();
+    filter.isFavorite = favoriteValue === "true";
+  }
+
+  if (query.archived !== undefined) {
+    const archivedValue = String(query.archived).toLowerCase();
+    filter.isArchived = archivedValue === "true";
+  }
+
+  const search = query.search?.trim();
+  if (search) {
+    filter.$or = [
+      { title: { $regex: search, $options: "i" } },
+      { originalFileName: { $regex: search, $options: "i" } },
+      { extractedText: { $regex: search, $options: "i" } },
+    ];
+  }
+
+  const sort = query.sort === "date" ? { createdAt: -1 } : { createdAt: -1 };
+
+  return {
+    page,
+    limit,
+    sort,
+    filter,
+    skip: (page - 1) * limit,
+  };
+};
+
+export const listResumes = async ({ userId, query = {} }) => {
+  const options = buildResumeQueryOptions({ userId, query });
+
+  const total = await Resume.countDocuments(options.filter);
+  const resumes = await Resume.find(options.filter)
+    .sort(options.sort)
+    .skip(options.skip)
+    .limit(options.limit)
+    .lean();
+
+  return {
+    resumes,
+    pagination: {
+      total,
+      page: options.page,
+      limit: options.limit,
+      totalPages: Math.max(1, Math.ceil(total / options.limit)),
+    },
+  };
+};
+
 export const uploadResume = async ({ userId, file, title }) => {
   if (!file) {
     const error = new Error("No file uploaded.");

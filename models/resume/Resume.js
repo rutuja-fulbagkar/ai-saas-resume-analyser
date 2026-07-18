@@ -101,6 +101,11 @@ const resumeSchema = new mongoose.Schema(
       default: false,
     },
 
+    isFavorite: {
+      type: Boolean,
+      default: false,
+    },
+
     downloadCount: {
       type: Number,
       default: 0,
