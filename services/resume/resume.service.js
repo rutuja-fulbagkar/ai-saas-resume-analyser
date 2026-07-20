@@ -3,6 +3,7 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import Resume from "../../models/resume/Resume.js";
+import "../../models/resume/ResumeAnalysis.js";
 import { createStorageService } from "../storage/StorageServiceFactory.js";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -98,6 +99,44 @@ export const listResumes = async ({ userId, query = {} }) => {
       limit: options.limit,
       totalPages: Math.max(1, Math.ceil(total / options.limit)),
     },
+  };
+};
+
+export const getResumeById = async ({ userId, resumeId }) => {
+  if (!resumeId) {
+    const error = new Error("Resume ID is required.");
+    error.statusCode = 400;
+    throw error;
+  }
+
+  const resume = await Resume.findOne({ _id: resumeId, user: userId, isDeleted: false })
+    .populate({ path: 'analysis', model: 'ResumeAnalysis' })
+    .lean();
+
+  if (!resume) {
+    const error = new Error("Resume not found.");
+    error.statusCode = 404;
+    throw error;
+  }
+
+  return {
+    id: resume._id,
+    title: resume.title,
+    originalFileName: resume.originalFileName,
+    fileUrl: resume.fileUrl,
+    fileType: resume.fileType,
+    mimeType: resume.mimeType,
+    fileSize: resume.fileSize,
+    extractedText: resume.extractedText || "",
+    analysis: resume.analysis || null,
+    atsScore: resume.analysis?.atsScore || null,
+    createdAt: resume.createdAt,
+    aiVersion: resume.metadata?.parserVersion || "v1",
+    processingStatus: resume.analysisStatus || resume.uploadStatus,
+    uploadStatus: resume.uploadStatus,
+    version: resume.version,
+    isArchived: resume.isArchived,
+    isFavorite: resume.isFavorite || false,
   };
 };
 

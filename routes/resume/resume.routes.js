@@ -1,11 +1,12 @@
 import express from 'express';
 import { requireSignIn } from '../../middlewares/authMiddleware/auth.js';
 import uploadResumeMiddleware from '../../middlewares/uploadResume.js';
-import { getAllResumes, uploadResume } from '../../controllers/resume/resumeController.js';
+import { getAllResumes, getResumeDetails, uploadResume } from '../../controllers/resume/resumeController.js';
 
 const router = express.Router();
 
 router.get('/all', requireSignIn, getAllResumes);
+router.get('/:id', requireSignIn, getResumeDetails);
 router.post('/upload', requireSignIn, uploadResumeMiddleware, uploadResume);
 
 export default router;

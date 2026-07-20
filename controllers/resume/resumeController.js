@@ -1,4 +1,4 @@
-import { listResumes, uploadResume as uploadResumeService } from '../../services/resume/resume.service.js';
+import { getResumeById, listResumes, uploadResume as uploadResumeService } from '../../services/resume/resume.service.js';
 
 export const uploadResume = async (req, res) => {
   try {
@@ -52,6 +52,31 @@ export const getAllResumes = async (req, res) => {
     return res.status(statusCode).json({
       success: false,
       message: error.message || 'Failed to fetch resumes.',
+    });
+  }
+};
+
+export const getResumeDetails = async (req, res) => {
+  try {
+    if (!req.user?.id) {
+      return res.status(401).json({ success: false, message: 'Unauthorized.' });
+    }
+
+    const result = await getResumeById({
+      userId: req.user.id,
+      resumeId: req.params.id,
+    });
+
+    return res.status(200).json({
+      success: true,
+      message: 'Resume details fetched successfully',
+      data: result,
+    });
+  } catch (error) {
+    const statusCode = error.statusCode || 500;
+    return res.status(statusCode).json({
+      success: false,
+      message: error.message || 'Failed to fetch resume details.',
     });
   }
 };
