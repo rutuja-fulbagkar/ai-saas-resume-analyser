@@ -42,6 +42,18 @@ export const generateChecksum = (buffer) => {
   return crypto.createHash("sha256").update(buffer).digest("hex");
 };
 
+export const normalizeBooleanInput = (value) => {
+  if (typeof value === 'boolean') {
+    return value;
+  }
+
+  if (value === null || value === undefined) {
+    return false;
+  }
+
+  return String(value).trim().toLowerCase() === 'true';
+};
+
 export const buildResumeQueryOptions = ({ userId, query = {} }) => {
   const page = Math.max(1, Number(query.page) || 1);
   const limit = Math.min(100, Math.max(1, Number(query.limit) || 10));
@@ -52,13 +64,11 @@ export const buildResumeQueryOptions = ({ userId, query = {} }) => {
   }
 
   if (query.favorite !== undefined) {
-    const favoriteValue = String(query.favorite).toLowerCase();
-    filter.isFavorite = favoriteValue === "true";
+    filter.isFavorite = normalizeBooleanInput(query.favorite);
   }
 
   if (query.archived !== undefined) {
-    const archivedValue = String(query.archived).toLowerCase();
-    filter.isArchived = archivedValue === "true";
+    filter.isArchived = normalizeBooleanInput(query.archived);
   }
 
   const search = query.search?.trim();
@@ -138,6 +148,265 @@ export const getResumeById = async ({ userId, resumeId }) => {
     isArchived: resume.isArchived,
     isFavorite: resume.isFavorite || false,
   };
+};
+
+const getResumeForUser = async ({ userId, resumeId, includeDeleted = false }) => {
+  const query = { _id: resumeId, user: userId };
+
+  if (!includeDeleted) {
+    query.isDeleted = false;
+  }
+
+  return Resume.findOne(query);
+};
+
+export const renameResume = async ({ userId, resumeId, title }) => {
+  if (!resumeId) {
+    const error = new Error("Resume ID is required.");
+    error.statusCode = 400;
+    throw error;
+  }
+
+  const trimmedTitle = typeof title === 'string' ? title.trim() : '';
+  if (!trimmedTitle) {
+    const error = new Error("A valid title is required.");
+    error.statusCode = 400;
+    throw error;
+  }
+
+  const resume = await getResumeForUser({ userId, resumeId });
+  if (!resume) {
+    const error = new Error("Resume not found.");
+    error.statusCode = 404;
+    throw error;
+  }
+
+  resume.title = trimmedTitle;
+  await resume.save();
+
+  return { id: resume._id, title: resume.title };
+};
+
+export const archiveResume = async ({ userId, resumeId }) => {
+  if (!resumeId) {
+    const error = new Error("Resume ID is required.");
+    error.statusCode = 400;
+    throw error;
+  }
+
+  const resume = await getResumeForUser({ userId, resumeId });
+  if (!resume) {
+    const error = new Error("Resume not found.");
+    error.statusCode = 404;
+    throw error;
+  }
+
+  resume.isArchived = true;
+  await resume.save();
+
+  return { id: resume._id, isArchived: resume.isArchived };
+};
+
+export const restoreResume = async ({ userId, resumeId }) => {
+  if (!resumeId) {
+    const error = new Error("Resume ID is required.");
+    error.statusCode = 400;
+    throw error;
+  }
+
+  const resume = await getResumeForUser({ userId, resumeId });
+  if (!resume) {
+    const error = new Error("Resume not found.");
+    error.statusCode = 404;
+    throw error;
+  }
+
+  resume.isArchived = false;
+  await resume.save();
+
+  return { id: resume._id, isArchived: resume.isArchived };
+};
+
+export const softDeleteResume = async ({ userId, resumeId }) => {
+  if (!resumeId) {
+    const error = new Error("Resume ID is required.");
+    error.statusCode = 400;
+    throw error;
+  }
+
+  const resume = await getResumeForUser({ userId, resumeId });
+  if (!resume) {
+    const error = new Error("Resume not found.");
+    error.statusCode = 404;
+    throw error;
+  }
+
+  if (resume.isDeleted) {
+    const error = new Error("Resume is already deleted.");
+    error.statusCode = 409;
+    throw error;
+  }
+
+  resume.isDeleted = true;
+  resume.isArchived = true;
+  await resume.save();
+
+  return { id: resume._id, isDeleted: resume.isDeleted };
+};
+
+export const permanentDeleteResume = async ({ userId, resumeId }) => {
+  if (!resumeId) {
+    const error = new Error("Resume ID is required.");
+    error.statusCode = 400;
+    throw error;
+  }
+
+  const resume = await getResumeForUser({ userId, resumeId, includeDeleted: true });
+  if (!resume) {
+    const error = new Error("Resume not found.");
+    error.statusCode = 404;
+    throw error;
+  }
+
+  await Resume.deleteOne({ _id: resumeId, user: userId });
+
+  return { id: resume._id, deleted: true };
+};
+
+export const recoverResume = async ({ userId, resumeId }) => {
+  if (!resumeId) {
+    const error = new Error("Resume ID is required.");
+    error.statusCode = 400;
+    throw error;
+  }
+
+  const resume = await getResumeForUser({ userId, resumeId, includeDeleted: true });
+  if (!resume) {
+    const error = new Error("Resume not found.");
+    error.statusCode = 404;
+    throw error;
+  }
+
+  if (!resume.isDeleted) {
+    const error = new Error("Resume is not deleted.");
+    error.statusCode = 409;
+    throw error;
+  }
+
+  resume.isDeleted = false;
+  resume.isArchived = false;
+  await resume.save();
+
+  return { id: resume._id, isDeleted: resume.isDeleted };
+};
+
+export const favoriteResume = async ({ userId, resumeId, favorite }) => {
+  if (!resumeId) {
+    const error = new Error("Resume ID is required.");
+    error.statusCode = 400;
+    throw error;
+  }
+
+  const resume = await getResumeForUser({ userId, resumeId });
+  if (!resume) {
+    const error = new Error("Resume not found.");
+    error.statusCode = 404;
+    throw error;
+  }
+
+  const shouldFavorite = favorite === undefined ? !resume.isFavorite : normalizeBooleanInput(favorite);
+  resume.isFavorite = shouldFavorite;
+  await resume.save();
+
+  return { id: resume._id, isFavorite: resume.isFavorite };
+};
+
+export const duplicateResume = async ({ userId, resumeId, title }) => {
+  if (!resumeId) {
+    const error = new Error("Resume ID is required.");
+    error.statusCode = 400;
+    throw error;
+  }
+
+  const resume = await getResumeForUser({ userId, resumeId });
+  if (!resume) {
+    const error = new Error("Resume not found.");
+    error.statusCode = 404;
+    throw error;
+  }
+
+  const latestResume = await Resume.findOne({ user: userId, isLatest: true, isDeleted: false }).sort({ createdAt: -1 });
+  const nextVersion = latestResume ? latestResume.version + 1 : 1;
+
+  const duplicateTitle = typeof title === 'string' && title.trim() ? title.trim() : `${resume.title} Copy`;
+
+  const duplicatedResume = await Resume.create({
+    user: userId,
+    title: duplicateTitle,
+    originalFileName: resume.originalFileName,
+    storedFileName: resume.storedFileName,
+    fileUrl: resume.fileUrl,
+    fileType: resume.fileType,
+    mimeType: resume.mimeType,
+    fileSize: resume.fileSize,
+    extractedText: resume.extractedText,
+    language: resume.language,
+    uploadStatus: resume.uploadStatus,
+    version: nextVersion,
+    isLatest: true,
+    storageProvider: resume.storageProvider,
+    storageKey: resume.storageKey,
+    checksum: resume.checksum,
+    analysisStatus: resume.analysisStatus,
+    analysis: resume.analysis || null,
+    isArchived: false,
+    isFavorite: false,
+    metadata: resume.metadata ? { ...resume.metadata } : {},
+    isDeleted: false,
+  });
+
+  if (latestResume) {
+    latestResume.isLatest = false;
+    await latestResume.save();
+  }
+
+  return {
+    id: duplicatedResume._id,
+    title: duplicatedResume.title,
+    version: duplicatedResume.version,
+    fileUrl: duplicatedResume.fileUrl,
+  };
+};
+
+export const getResumeVersions = async ({ userId, resumeId }) => {
+  if (!resumeId) {
+    const error = new Error("Resume ID is required.");
+    error.statusCode = 400;
+    throw error;
+  }
+
+  const resume = await getResumeForUser({ userId, resumeId });
+  if (!resume) {
+    const error = new Error("Resume not found.");
+    error.statusCode = 404;
+    throw error;
+  }
+
+  const versions = await Resume.find({ user: userId, checksum: resume.checksum, isDeleted: false })
+    .sort({ version: 1, createdAt: 1 })
+    .lean();
+
+  return versions.map((item) => ({
+    id: item._id,
+    title: item.title,
+    version: item.version,
+    isLatest: item.isLatest,
+    isArchived: item.isArchived,
+    isFavorite: item.isFavorite || false,
+    downloadCount: item.downloadCount || 0,
+    createdAt: item.createdAt,
+    label: `Version ${item.version}`,
+  }));
 };
 
 export const uploadResume = async ({ userId, file, title }) => {
