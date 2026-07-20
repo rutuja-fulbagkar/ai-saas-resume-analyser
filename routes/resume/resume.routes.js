@@ -1,11 +1,33 @@
 import express from 'express';
 import { requireSignIn } from '../../middlewares/authMiddleware/auth.js';
 import uploadResumeMiddleware from '../../middlewares/uploadResume.js';
-import { getAllResumes, getResumeDetails, uploadResume } from '../../controllers/resume/resumeController.js';
+import {
+  archiveResume,
+  duplicateResume,
+  favoriteResume,
+  getAllResumes,
+  getResumeDetails,
+  permanentDeleteResume,
+  recoverResume,
+  renameResume,
+  restoreResume,
+  softDeleteResume,
+  uploadResume,
+  getResumeVersions,
+} from '../../controllers/resume/resumeController.js';
 
 const router = express.Router();
 
 router.get('/all', requireSignIn, getAllResumes);
+router.patch('/:id/rename', requireSignIn, renameResume);
+router.patch('/:id/archive', requireSignIn, archiveResume);
+router.patch('/:id/restore', requireSignIn, restoreResume);
+router.delete('/:id', requireSignIn, softDeleteResume);
+router.delete('/:id/permanent', requireSignIn, permanentDeleteResume);
+router.patch('/:id/recover', requireSignIn, recoverResume);
+router.patch('/:id/favorite', requireSignIn, favoriteResume);
+router.post('/:id/duplicate', requireSignIn, duplicateResume);
+router.get('/:id/versions', requireSignIn, getResumeVersions);
 router.get('/:id', requireSignIn, getResumeDetails);
 router.post('/upload', requireSignIn, uploadResumeMiddleware, uploadResume);
 
