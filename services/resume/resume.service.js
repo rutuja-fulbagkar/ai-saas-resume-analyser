@@ -5,6 +5,7 @@ import { fileURLToPath } from "url";
 import Resume from "../../models/resume/Resume.js";
 import "../../models/resume/ResumeAnalysis.js";
 import { createStorageService } from "../storage/StorageServiceFactory.js";
+import { analyzeResumeText } from './analysis.service.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -484,6 +485,16 @@ export const uploadResume = async ({ userId, file, title }) => {
     latestResume.isLatest = false;
     await latestResume.save();
   }
+
+  // Kick off asynchronous extraction/analysis in background so the API returns immediately
+  // This updates `uploadStatus` and `extractedText` when complete.
+  setImmediate(() => {
+    analyzeResumeText({ userId, resumeId: resume._id }).catch((err) => {
+      // Log error but don't block upload response
+      // eslint-disable-next-line no-console
+      console.error('Background resume extraction failed for', resume._id, err?.message || err);
+    });
+  });
 
   return {
     id: resume._id,

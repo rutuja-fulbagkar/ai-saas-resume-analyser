@@ -1,11 +1,10 @@
 # After upload.
 1.POST /resume/:id/analyze
+
 Pipeline :
 Uploaded
 
-
-
-2.Get Analysis: GET /api/v1/resume/:id/analysis↓
+↓
 
 Extracting Text
 
@@ -23,10 +22,12 @@ Save Analysis
 
 ↓
 
-Completed
+Completed    
+
+
 
 2.Get Analysis: GET /analysis/:resumeId
-Returns
+Returns:
 
 ATS Score
 
@@ -53,6 +54,7 @@ Experience
 Suggestions
 
 Interview Tips
+
 
 3.Re-analyze Resume:POST /analysis/:resumeId/reanalyze
 Useful when AI model changes.

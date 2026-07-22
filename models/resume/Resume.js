@@ -55,7 +55,7 @@ const resumeSchema = new mongoose.Schema(
 
     uploadStatus: {
       type: String,
-      enum: ["uploaded", "extracting", "analyzing", "completed", "failed"],
+      enum: ["uploaded", "extracting", "extracted", "analyzing", "completed", "failed"],
       default: "uploaded",
     },
     version: {
