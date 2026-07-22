@@ -15,6 +15,7 @@ import {
   uploadResume,
   getResumeVersions,
 } from '../../controllers/resume/resumeController.js';
+import { analyzeResume } from '../../controllers/resume/analysis/analysis.controller.js';
 
 const router = express.Router();
 
@@ -28,6 +29,7 @@ router.patch('/:id/recover', requireSignIn, recoverResume);
 router.patch('/:id/favorite', requireSignIn, favoriteResume);
 router.post('/:id/duplicate', requireSignIn, duplicateResume);
 router.get('/:id/versions', requireSignIn, getResumeVersions);
+router.post('/:resumeId/analyze', requireSignIn, analyzeResume);
 router.get('/:id', requireSignIn, getResumeDetails);
 router.post('/upload', requireSignIn, uploadResumeMiddleware, uploadResume);
 
